@@ -1,0 +1,42 @@
+[
+    {
+        "id": 1,
+        "nombre": "Estandar",
+        "descripcion": "Cuenta con vista parcial al mar, estilo moderno y elegantes espacios diseñados para disfrutar en pareja o junto algún familiar o amigo.",
+        "cantidad": "2 personas",
+        "imagen": "assets/habitacion.jpg",
+        "precio": "$200 USD"
+    },
+    {
+        "id": 2,
+        "nombre": "Estandar Multiple",
+        "descripcion": "Ideal para quienes buscan tranquilidad y confort, esta habitación ofrece un ambiente moderno con vista al mar para parejas o familias.",
+        "cantidad": "3 personas",
+        "imagen": "assets/habitacion.jpg",
+        "precio": "$250 USD"
+    },
+    {
+        "id": 3,
+        "nombre": "Familiar",
+        "descripcion": "Con vista parcial a nuestro hermoso mar de los 7 colores, esta elegante habitación brinda un ambiente especial para vivir una experiencia inolvidable en familia.",
+        "cantidad": "4 personas",
+        "imagen": "assets/habitacion.jpg",
+        "precio": "$300 USD"
+    },
+    {
+        "id": 4,
+        "nombre": "Junior Suite",
+        "descripcion": "Con balcón para contemplar el amanecer de nuestra Isla y recargar energías con las caricias de las brisas marinas.",
+        "cantidad": "2 personas",
+        "imagen": "assets/habitacion.jpg",
+        "precio": "$400 USD"
+    },
+    {
+        "id": 5,
+        "nombre": "Suite",
+        "descripcion": "Una exuberante vista a nuestro hermoso mar de los 7 colores, bahía, cayo Aquarium y cayo Haynes te espera en el balcón de esta habitación.l",
+        "cantidad": "2 personas",
+        "imagen": "assets/habitacion.jpg",
+        "precio": "$500 USD"
+    }
+]

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Samawi - Formulario de Reserva</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="../img/logo.png">
+    <link rel="stylesheet" href="../css/reserva.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="../img/logo.png" alt="Logo Hotel Samawi">
+        </div>
+        <h1>Hotel Samawi</h1>
+        <div></div>
+    </header>
+
+    <div class="container">
+        <h2 class="page-title">Completa tu Reservación</h2>
+        
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+        
+        <div class="reservation-container fade-in">
+            <div class="room-summary">
+                <h3>Resumen de Reserva</h3>
+                
+                <div class="summary-item">
+                    <span class="item-label">Tipo de Habitación:</span>
+                    <span class="item-value" id="roomType">Cargando...</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="item-label">Capacidad:</span>
+                    <span class="item-value" id="cantidad">-</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="item-label">Precio por noche:</span>
+                    <span class="item-value" id="roomPrice">-</span>
+                </div>
+                
+                <div class="summary-item" id="totalDaysContainer" style="display: none;">
+                    <span class="item-label">Noches:</span>
+                    <span class="item-value" id="totalDays">-</span>
+                </div>
+                
+                <div class="summary-item" id="totalPriceContainer" style="display: none;">
+                    <span class="item-label">Total:</span>
+                    <span class="item-value" id="totalPrice">-</span>
+                </div>
+            </div>
+            
+            <div class="reservation-form">
+                <form id="reservationForm" method="POST">
+                    <input type="hidden" id="habitacionId" name="habitacionId">
+                    
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <i class="fas fa-calendar-alt"></i>
+                            <h3>Fechas de Estancia</h3>
+                        </div>
+                        
+                        <div class="dates-container">
+                            <div class="form-group">
+                                <label class="form-label" for="checkIn">Fecha de llegada:</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-calendar input-icon"></i>
+                                    <input type="date" id="checkIn" name="checkIn" class="form-control has-icon" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="checkOut">Fecha de salida:</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-calendar-check input-icon"></i>
+                                    <input type="date" id="checkOut" name="checkOut" class="form-control has-icon" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <i class="fas fa-user-circle"></i>
+                            <h3>Información de Contacto</h3>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="nombre">Nombres:</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-user input-icon"></i>
+                                    <input type="text" id="nombre" name="nombre" class="form-control has-icon" required placeholder="Ej. Juan Carlos">
+                                </div>
+                                <div class="validation-message">Por favor ingrese su nombre.</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="lastName">Apellidos:</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-user input-icon"></i>
+                                    <input type="text" id="lastName" name="lastName" class="form-control has-icon" required placeholder="Ej. Pérez Gómez">
+                                </div>
+                                <div class="validation-message">Por favor ingrese sus apellidos.</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="identificacion">N° Identificación:</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-id-card input-icon"></i>
+                                    <input type="text" id="identificacion" name="identificacion" class="form-control has-icon" required placeholder="Ej. 1234567890">
+                                </div>
+                                <div class="validation-message">Por favor ingrese un número de identificación válido.</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="email">Correo electrónico:</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-envelope input-icon"></i>
+                                    <input type="email" id="email" name="email" class="form-control has-icon" required placeholder="ejemplo@correo.com">
+                                </div>
+                                <div class="validation-message">Por favor ingrese un correo electrónico válido.</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="telefono">Teléfono:</label>
+                                <input type="tel" id="telefono" name="telefono" class="form-control" required>
+                                <div class="validation-message">Por favor ingrese un número de teléfono válido.</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="hora">Hora aproximada de llegada:</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fas fa-clock input-icon"></i>
+                                    <input type="time" id="hora" name="hora" class="form-control has-icon" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="country">País de origen:</label>
+                            <div class="input-icon-wrapper">
+                                <i class="fas fa-globe input-icon"></i>
+                                <select id="country" name="country" class="form-control has-icon" required>
+                                    <option value="">Selecciona un país</option>
+                                    <option value="CO">Colombia</option>
+                                    <option value="US">Estados Unidos</option>
+                                    <option value="MX">México</option>
+                                    <option value="AR">Argentina</option>
+                                    <option value="BR">Brasil</option>
+                                    <option value="CL">Chile</option>
+                                    <option value="EC">Ecuador</option>
+                                    <option value="PE">Perú</option>
+                                    <option value="VE">Venezuela</option>
+                                    <option value="ES">España</option>
+                                    <option value="CA">Canadá</option>
+                                    <option value="OT">Otro</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="specialRequests">
+                                Solicitudes especiales (opcional):
+                                <span class="tooltip">
+                                    <i class="fas fa-info-circle"></i>
+                                    <span class="tooltip-text">Indique aquí si necesita servicios adicionales o tiene alguna preferencia especial para su estancia.</span>
+                                </span>
+                            </label>
+                            <textarea id="specialRequests" name="specialRequests" class="form-control" rows="3" placeholder="Ej. Habitación con vista, cama adicional, alergias, etc..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <i class="fas fa-credit-card"></i>
+                            <h3>Método de Pago</h3>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Selecciona un método de pago:</label>
+                            <div class="payment-methods">
+                                <div class="payment-method" data-method="creditCard">
+                                    <img src="../img/VISA-Logo.png" alt="Tarjeta de Crédito">
+                                    <p>Tarjeta de Crédito</p>
+                                </div>
+                                
+                                <div class="payment-method" data-method="paypal">
+                                    <img src="../img/paypal.png" alt="PayPal">
+                                    <p>PayPal</p>
+                                </div>
+                                
+                                <div class="payment-method" data-method="bankTransfer">
+                                    <img src="../img/pse.jpg" alt="Transferencia Bancaria">
+                                    <p>Transferencia</p>
+                                </div>
+                            </div>
+                            <input type="hidden" id="paymentMethod" name="paymentMethod" required>
+                            <div class="validation-message">Por favor seleccione un método de pago.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="submit-button">
+                            <i class="fas fa-check-circle"></i> Confirmar Reservación
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <p>&copy; 2025 Hotel Samawi. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/intlTelInput.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../js/reserva.js"></script>
+    
+</body>
+</html>
