@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', function () {
-    // Obtener parámetros de la URL
     const urlParams = new URLSearchParams(window.location.search);
     const roomType = urlParams.get('nombre');
     const roomCapacity = urlParams.get('cantidad');
@@ -8,7 +7,6 @@ document.addEventListener('DOMContentLoaded', function () {
     
     console.log('Datos recibidos:', roomType, roomCapacity, roomPrice, roomId);
     
-    // Validar que los elementos existen antes de asignar valores
     const roomTypeElement = document.getElementById('roomType');
     const roomCapacityElement = document.getElementById('cantidad');
     const roomPriceElement = document.getElementById('roomPrice');
@@ -23,7 +21,6 @@ document.addEventListener('DOMContentLoaded', function () {
             
         } else {
             console.error('Los parámetros de la URL están vacíos.');
-            // Mostrar mensaje de error
             Swal.fire({
                 title: '¡Error!',
                 text: 'No se pudo cargar la información de la habitación.',

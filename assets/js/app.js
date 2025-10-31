@@ -1,5 +1,4 @@
 
-// Header scroll effect
 window.addEventListener('scroll', function () {
     const header = document.getElementById('header');
     if (window.scrollY > 100) {
@@ -9,7 +8,6 @@ window.addEventListener('scroll', function () {
     }
 });
 
-// Mobile menu toggle
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
 
@@ -25,7 +23,6 @@ menuToggle.addEventListener('click', function () {
     }
 });
 
-// Close menu when clicking on a link (mobile)
 const navItems = document.querySelectorAll('.nav-links a');
 navItems.forEach(item => {
     item.addEventListener('click', () => {
@@ -38,7 +35,6 @@ navItems.forEach(item => {
     });
 });
 
-// Load rooms data
 const cardContainer = document.getElementById('cardContainer');
 
 function loadHabitacionesFromJSON() {
@@ -67,7 +63,6 @@ function displayHabitaciones(habitaciones) {
     cardContainer.innerHTML = '';
 
     habitaciones.forEach(habitacion => {
-        // Añadir íconos y características basadas en el tipo de habitación
         let features = '';
         if (habitacion.tipoAcomodacion.toLowerCase().includes('suite')) {
             features = `
